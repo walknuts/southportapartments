@@ -27,16 +27,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: node_modules/.astro
-          key: astro-${{ github.sha }}
+          key: astro-${{ hashFiles('pnpm-lock.yaml', 'astro.config.ts', 'src/assets/**') }}
           restore-keys: astro-
+      - name: Check formatting
+        run: pnpm format:check
       - name: Typecheck
         run: pnpm typecheck
       - name: Lint
         run: pnpm lint
       - name: Lint CSS
         run: pnpm lint:css
-      - name: Check formatting
-        run: pnpm format:check
       - name: Build
         run: pnpm build
 
